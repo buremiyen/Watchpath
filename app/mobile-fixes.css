@@ -1,4 +1,4 @@
-/* Mobile-only production fixes. Loaded after the editorial layer. */
+/* Responsive production fixes. Loaded after the editorial layer. */
 @media (max-width: 760px) {
   html, body { width: 100%; overflow-x: hidden !important; }
   body { min-width: 0 !important; }
@@ -252,4 +252,38 @@
   .card > img { width: 68px !important; height: 102px !important; }
   .unit { grid-template-columns: 48px minmax(0,1fr) 34px !important; }
   .unit img { width: 48px !important; height: 70px !important; }
+}
+
+
+/* Keep control positions stable when the selected tab changes. */
+.bottomNav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bottomNav button {
+  min-width: 0;
+  border: 1px solid transparent;
+  border-bottom-width: 2px;
+}
+
+.bottomNav button svg,
+.doomsdayGlass .actions button svg {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  /* The poster and heading must not set the minimum width of the action column. */
+  .finale { grid-template-columns: minmax(0, 1fr); }
+  .finale > *,
+  .doomsdayGlass > * { min-width: 0; }
+  .doomsdayGlass,
+  .doomsdayGlass .actions { grid-template-columns: minmax(0, 1fr) !important; }
+  .doomsdayGlass .copy h1 { overflow-wrap: anywhere; }
+  .doomsdayGlass .actions button {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

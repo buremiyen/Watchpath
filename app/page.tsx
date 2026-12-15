@@ -238,8 +238,8 @@ export default function Page() {
 
         {tab === "calendar" && <section className="tabSection" aria-label="Akıllı izleme takvimi"><div className="sectionHeading"><div><small>{labels.calendar}</small><h2>{tx(lang, "smartCalendar")}</h2></div><span>{labels.routes[route]} · {labels.orders[order]}</span></div><p className="muted">{tx(lang, "smartCalendarHint")}</p><div className="calendarSummary"><div><CalendarDays /><span><b>{daysLeft}</b><small>{labels.day}</small></span></div><div><Film /><span><b>{pending.length}</b><small>{labels.task}</small></span></div><div><Layers3 /><span><b>{Math.round(remainingMinutes / 60)}</b><small>{labels.hour}</small></span></div></div>{[...schedule.entries()].slice(0, 40).map(([key, scheduledUnits]) => <section className="day" key={key}><b>{formatDate(new Date(`${key}T12:00:00`))}</b><div className="units">{scheduledUnits.map(renderUnit)}</div></section>)}</section>}
 
-        <nav className="bottomNav" aria-label="Ana bölümler"><button type="button" className={tab === "home" ? "active" : ""} onClick={() => setTab("home")}><Home />{tx(lang, "today")}</button><button type="button" className={tab === "titles" ? "active" : ""} onClick={() => setTab("titles")}><Film />{tx(lang, "titles")}</button><button type="button" className={tab === "calendar" ? "active" : ""} onClick={() => setTab("calendar")}><CalendarDays />{tx(lang, "calendar")}</button></nav>
       </main>
+      <nav className="bottomNav" aria-label="Ana bölümler"><button type="button" className={tab === "home" ? "active" : ""} onClick={() => setTab("home")}><Home />{tx(lang, "today")}</button><button type="button" className={tab === "titles" ? "active" : ""} onClick={() => setTab("titles")}><Film />{tx(lang, "titles")}</button><button type="button" className={tab === "calendar" ? "active" : ""} onClick={() => setTab("calendar")}><CalendarDays />{tx(lang, "calendar")}</button></nav>
     </>
   );
 }
