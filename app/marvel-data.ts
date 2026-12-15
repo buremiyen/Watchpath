@@ -214,4 +214,4 @@ export const titleUnits = (titles: Title[]): Unit[] =>
 export const DOOMSDAY_DATE = new Date("2026-12-18T00:00:00+03:00");
 export const DOOMSDAY_TRAILER =
   "https://www.disney.com.tr/izle/avengers-doomsday-yeni-resmi-fragman-6570cdece14041fd76dc6bc1";
-export const DOOMSDAY_TICKETS = "https://www.paribucineverse.com/gelecek-filmler";
+export const DOOMSDAY_TICKETS = "https://www.paribucineverse.com/filmler/avengers-doomsday";
