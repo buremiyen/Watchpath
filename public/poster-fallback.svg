@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360">
+  <rect width="240" height="360" fill="#191c1f"/>
+  <path d="M18 18h204v324H18zM18 284h204" stroke="#565052" fill="none"/>
+  <path d="m80 142 80 0 0 76-80 0zm0 0 12-23 80 0-12 23m-62 0 12-23m8 23 12-23m8 23 12-23m-39 45 24 16-24 16z" stroke="#f46c7e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="120" y="314" fill="#eee9e4" font-family="system-ui,sans-serif" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="3">WATCHPATH</text>
+</svg>

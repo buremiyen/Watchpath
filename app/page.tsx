@@ -16,6 +16,7 @@ import {
 import AmbientEffects from "./ambient-effects";
 import ClientTools from "./client-tools";
 import Countdown from "./countdown";
+import PosterImage from "./poster-image";
 import DoomsdayFinale from "./doomsday-finale";
 import { Lang, languages, localeFor, tx } from "./i18n";
 import {
@@ -190,7 +191,7 @@ export default function Page() {
 
   const renderUnit = (unit: Unit) => (
     <article className="unit" key={unit.id} onPointerEnter={() => previewPoster(unit.title.poster)} onPointerLeave={restorePoster} onFocus={() => previewPoster(unit.title.poster)}>
-      <img src={unit.title.poster} alt="" loading="lazy" decoding="async" />
+      <PosterImage src={unit.title.poster} alt="" />
       <div><b>{unit.title.name}</b><span>{unit.season ? `${tx(lang, "season")} ${unit.season} · ${tx(lang, "episode")} ${unit.episode}` : runtime(unit.runtime)}</span></div>
       <button type="button" onClick={() => toggle(unit.id)} aria-label={`${unit.title.name} tamamlandı`}><Check aria-hidden="true" /></button>
     </article>
@@ -200,7 +201,7 @@ export default function Page() {
     const watched = titleWatched(title);
     return (
       <article className={`card ${watched ? "finished" : ""}`} key={title.id} onPointerEnter={() => previewPoster(title.poster)} onPointerLeave={restorePoster} onFocus={() => previewPoster(title.poster)}>
-        <img src={title.poster} alt={`${title.name} afişi`} loading="lazy" decoding="async" />
+        <PosterImage src={title.poster} alt="" />
         <div className="info">
           <div className="titleRow">
             <div><div className={`trackTag track-${title.track}`}>{labels.scopes[title.track]}</div><h3>{title.name}</h3><p>{title.year} · {title.type === "series" ? tx(lang, "series") : runtime(title.runtime ?? 120)} · {title.platform}</p></div>
@@ -225,8 +226,19 @@ export default function Page() {
 
         <section className="hero" id="top">
           <div className="heroCopy"><div className="eyebrow"><Sparkles /> {labels.personal}</div><h1>{labels.headline[0]}<br /> {labels.headline[1]}</h1><p>{labels.routes[route]} · {labels.orders[order]} · {selectedTitles.length} {labels.title} · {labels.next} {nextTitle?.name ?? "Doomsday"}</p></div>
-          <div className="progressOrb" aria-label={`Yüzde ${percentage} tamamlandı`} style={{ background: `radial-gradient(circle at center, rgba(17, 18, 24, 0.95) 57%, transparent 59%), conic-gradient(var(--red) 0 ${percentage}%, rgba(255, 255, 255, 0.09) ${percentage}% 100%)` }}><strong>{percentage}%</strong><span>{tx(lang, "complete")}</span></div>
-          <div className="heroProgress"><div className="bar"><i style={{ width: `${percentage}%` }} /></div><div className="stats"><span>{completed} / {units.length} {tx(lang, "tasks")}</span><span>{Math.round(remainingMinutes / 60)} {tx(lang, "hours")}</span></div></div>
+          <aside className="progressPanel" aria-labelledby="watchpath-progress-label">
+            <div className="progressHeading">
+              <span id="watchpath-progress-label">{tx(lang, "complete")}</span>
+              <strong>{percentage}<span>%</span></strong>
+            </div>
+            <div className="progressTrack" role="progressbar" aria-labelledby="watchpath-progress-label" aria-valuenow={percentage}>
+              <div style={{ width: percentage + "%" }} />
+            </div>
+            <div className="progressMeta">
+              <span><b>{completed} / {units.length}</b> {tx(lang, "tasks")}</span>
+              <span>{Math.round(remainingMinutes / 60)} {tx(lang, "hours")}</span>
+            </div>
+          </aside>
         </section>
 
         <Countdown lang={lang} />

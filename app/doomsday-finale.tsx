@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, ExternalLink, Play, Sparkles, Trophy } from "lucide-react";
 import type { Lang } from "./i18n";
+import PosterImage from "./poster-image";
 
 const poster = (path: string) => `https://image.tmdb.org/t/p/w185${path}`;
 const DOOMSDAY_POSTER = "https://image.tmdb.org/t/p/original/6eB2oh1SplddsZYCdayrIdrIGLd.jpg";
@@ -109,7 +110,7 @@ export default function DoomsdayFinale({ lang }: { lang: Lang }) {
                   onPointerEnter={() => previewPoster(poster(image))}
                   onPointerLeave={() => previewPoster(DOOMSDAY_POSTER)}
                 >
-                  <img src={poster(image)} alt="" loading="lazy" decoding="async" />
+                  <PosterImage src={poster(image)} alt="" />
                   <span>{title}</span>
                 </div>
               ))}

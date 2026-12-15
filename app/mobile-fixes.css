@@ -287,3 +287,83 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Keep hit targets stationary; show hover with color and outline, not movement. */
+.card:is(:hover, :focus-within),
+.unit:is(:hover, :focus-within),
+.marathonHub:hover,
+.routeOptions button:hover,
+.reset:hover,
+.branch:hover,
+.movieNode:hover,
+.socials a:hover {
+  transform: none;
+}
+.watch:hover, .episodes button:hover, .icon:hover {
+  background-color: var(--wp-panel-2) !important;
+  color: var(--wp-text) !important;
+}
+button:focus-visible, .marathonHub:focus-visible {
+  outline: 2px solid var(--wp-red);
+  outline-offset: 2px;
+}
+.card button:focus-visible, .unit button:focus-visible { outline-offset: -2px; }
+
+.hero:has(.progressPanel) {
+  grid-template-columns: minmax(0, 1fr) minmax(246px, 290px) !important;
+  align-items: center;
+}
+.progressPanel {
+  align-self: center;
+  min-width: 0;
+  padding: 20px 20px 17px;
+  border: 1px solid var(--wp-line);
+  border-top: 2px solid var(--wp-red);
+  border-radius: 3px;
+  background: linear-gradient(150deg, #222528, #161819);
+}
+.progressHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+.progressHeading > span {
+  color: var(--wp-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.progressHeading strong {
+  color: var(--wp-text);
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: clamp(38px, 5vw, 57px);
+  line-height: .95;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+.progressHeading strong span { margin-left: 3px; color: var(--wp-red); font-size: .52em; }
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  background: #3b3e41;
+}
+.progressTrack > div { height: 100%; background: var(--wp-red); }
+.progressMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding-top: 11px;
+  color: var(--wp-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.progressMeta b { color: var(--wp-text); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .hero:has(.progressPanel) { grid-template-columns: minmax(0, 1fr) !important; }
+  .progressPanel { padding: 14px; }
+}
